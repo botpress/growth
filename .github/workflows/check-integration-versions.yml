@@ -15,7 +15,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
       - name: Login to Botpress
-        run: pnpm bp login -y --token ${{ secrets.ERMEK_PROD_PAT }} --workspace-id ${{ secrets.BP_WORKSPACEID_PROD }}
+        run: pnpm bp login -y --token ${{ secrets.BOTPRESS_CLOUD_PROD_PAT }} --workspace-id ${{ secrets.BP_WORKSPACEID_PROD }}
       - name: Get changed files
         id: changed-files
         uses: tj-actions/changed-files@v46
