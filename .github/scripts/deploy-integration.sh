@@ -40,7 +40,7 @@ cd "$INTEGRATION_DIR"
 
 # Use the repo's pinned CLI (root package.json) instead of `npx`, which pulls the latest version.
 # CLI 4 has no `--force`: re-deploying an existing version updates it, and FORCE_FLAG only decides whether we deploy.
-../../node_modules/.bin/bp deploy --public --confirm
+pnpm bp deploy --public --confirm
 
 cd ..
 
