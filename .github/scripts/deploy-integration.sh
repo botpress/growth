@@ -38,11 +38,9 @@ pnpm bp login -y --token "$TOKEN_PAT" --workspace-id "$WORKSPACE_ID"
 
 cd "$INTEGRATION_DIR"
 
-if [ "$FORCE_FLAG" = "true" ]; then
-  npx @botpress/cli deploy --force --public --confirm
-else
-  npx @botpress/cli deploy --public --confirm
-fi
+# Use the repo's pinned CLI (root package.json) instead of `npx`, which pulls the latest version.
+# CLI 4 has no `--force`: re-deploying an existing version updates it, and FORCE_FLAG only decides whether we deploy.
+pnpm bp deploy --public --confirm
 
 cd ..
 
