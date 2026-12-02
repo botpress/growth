@@ -36,8 +36,12 @@ echo "Using workspace ID: $WORKSPACE_ID for integration: $ACTUAL_INTEGRATION_NAM
 # Login with the appropriate workspace ID
 pnpm bp login -y --token "$TOKEN_PAT" --workspace-id "$WORKSPACE_ID"
 
+cd "$INTEGRATION_DIR"
+
 # Use the repo's pinned CLI (root package.json) instead of `npx`, which pulls the latest version.
 # CLI 4 has no `--force`: re-deploying an existing version updates it, and FORCE_FLAG only decides whether we deploy.
-pnpm bp deploy --work-dir "$INTEGRATION_DIR" --public --confirm
+../../node_modules/.bin/bp deploy --public --confirm
+
+cd ..
 
 echo "Successfully deployed integration: $ACTUAL_INTEGRATION_NAME"
